@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Trung Thu - Ánh Trăng & Lời Chúc</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <div class="moon"></div>
+    <img class="decor top-left" src="./img/may2.11.png" alt="mây trái" />
+    <img class="decor bottom-right" src="./img/may2.22.png" alt="mây phải" />
+    <img class="hangnga" src="./img/hna33.png" alt="Hằng Nga" />
+
+    <div class="center-icons">
+        <a class="hang" id="icon1"><img src="./img/kylan1.png" alt="Icon Lân Vàng"></a>
+        <a class="hang" id="icon2"><img src="./img/banhtt1.png" alt="Icon Bánh Trung Thu"></a>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="card">
+            <button class="close-btn" id="closeModal">✖</button>
+            <div class="card-image">
+                <img id="cardImg" src="" alt="Thiệp Trung Thu">
+            </div>
+            <div class="card-content">
+                <h2 id="modalTitle">Lời chúc đặc biệt</h2>
+                <p id="modalText">Chúc bạn nhỏ Trung Thu rực rỡ, an vui và đoàn viên bên gia đình! 🎑</p>
+            </div>
+        </div>
+    </div>
+
+    <button id="music-btn">🎵 Phát nhạc</button>
+
+    <audio id="bgm" preload="auto" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+        <source src="https://www.bensound.com/bensound-music/bensound-sunny.ogg" type="audio/ogg">
+        Trình duyệt của bạn không hỗ trợ audio.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

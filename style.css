@@ -1,0 +1,334 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #0b0c2a 0%, #000 100%);
+    min-height: 100vh;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    perspective: 500px;
+    transform-style: preserve-3d;
+}
+
+/* 🌕 Mặt trăng */
+.moon {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    width: 40vw;
+    height: 40vw;
+    max-width: 270px;
+    max-height: 270px;
+    background: radial-gradient(circle, #fffde7 0%, #ffe066 60%, #fdd835 100%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 40px 15px rgba(255, 250, 180, 0.7), 0 0 100px 40px rgba(255, 250, 180, 0.3);
+    z-index: 1;
+}
+
+/* 👸 Hằng Nga */
+.hangnga {
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 60vw;
+    max-width: 550px;
+    transform: translate(-50%, 10px) translate3d(0, 0, 0);
+    z-index: 5;
+    filter: drop-shadow(0 0 15px rgba(255, 200, 150, 0.6));
+    pointer-events: none;
+    transition: transform 0.1s ease-out;
+    animation: hangNgaFloat 5s ease-in-out infinite;
+}
+
+@keyframes hangNgaFloat {
+    0% { transform: translate(-50%, 10px) scale(1) rotate(0deg); }
+    20% { transform: translate(-56%, -20px) scale(1.05) rotate(-3deg); }
+    40% { transform: translate(-45%, -35px) scale(1.07) rotate(2deg); }
+    60% { transform: translate(-54%, -10px) scale(1.04) rotate(-2deg); }
+    80% { transform: translate(-47%, -25px) scale(1.06) rotate(3deg); }
+    100% { transform: translate(-50%, 10px) scale(1) rotate(0deg); }
+}
+
+/* ☁️ Mây viền */
+.decor {
+    position: absolute;
+    z-index: 4;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 200, 0.4));
+    transition: transform 0.2s ease-out;
+    pointer-events: none;
+}
+.decor.top-left {
+    top: 0;
+    left: 0;
+    width: 40vw;
+    max-width: 400px;
+    /* Giữ nguyên background url nếu bạn muốn dùng ảnh inline, 
+       hoặc đơn giản là dùng `may2.11.png` nếu đã tải về */
+}
+.decor.bottom-right {
+    bottom: 0;
+    right: 0;
+    width: 40vw;
+    max-width: 400px;
+    /* Giữ nguyên background url nếu bạn muốn dùng ảnh inline, 
+       hoặc đơn giản là dùng `may2.22.png` nếu đã tải về */
+}
+
+/* 🏮 Lồng đèn */
+.lantern {
+    --accent: #ffb74d; /* Biến màu nhấn cho lồng đèn */
+    position: absolute;
+    bottom: -80px;
+    width: 8vw;
+    height: 10vw;
+    max-width: 72px;
+    max-height: 96px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #ffe7a6, #ffc251);
+    box-shadow: 0 0 10px 4px rgba(255, 190, 60, 0.55);
+    transform-origin: 50% 0;
+    animation: rise 10s linear infinite, swing 4.2s ease-in-out infinite;
+}
+.lantern::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(var(--accent), #e07a00);
+    transform: translateX(-50%);
+}
+.lantern::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 14px;
+    height: 20px;
+    border-radius: 50% / 70% 70% 30% 30%;
+    background: radial-gradient(circle at 50% 0%, #fff 20%, #ffd166 40%, rgba(255, 160, 0, 0.35) 70%);
+    animation: flicker 0.9s infinite alternate;
+    transform: translateX(-50%);
+}
+@keyframes flicker {
+    from { transform: scale(1) translateX(-50%); }
+    to { transform: scale(1.08) translateX(-50%); }
+}
+@keyframes rise {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+@keyframes swing {
+    0% { rotate: -4deg; }
+    50% { rotate: 4deg; }
+    100% { rotate: -4deg; }
+}
+
+/* 🎑 Icon treo dưới mặt trăng */
+.center-icons {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    display: flex;
+    gap: min(6vw, 60px);
+    align-items: flex-start;
+    z-index: 5;
+}
+.hang {
+    position: relative;
+    display: inline-block;
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: 50% -60px;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+}
+.hang::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(#ffe186, #ffd166);
+    transform: translateX(-50%);
+    box-shadow: 0 0 8px #ffd166;
+}
+.hang img {
+    width: min(16vw, 140px);
+    height: auto;
+    border-radius: 14px;
+    user-select: none;
+    pointer-events: auto;
+}
+@keyframes sway {
+    0% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+    100% { transform: rotate(-3deg); }
+}
+.hang:nth-child(2) { animation-duration: 5s; }
+
+/* 🌟 Popup phát sáng */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 20;
+}
+.modal.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal.show .card {
+    transform: scale(1);
+}
+
+.card {
+    width: min(90vw, 460px);
+    border-radius: 18px;
+    background: rgba(25, 25, 50, 0.85);
+    border: 2px solid rgba(255, 220, 130, 0.8);
+    box-shadow: 0 0 25px 8px rgba(255, 220, 130, 0.5),
+                inset 0 0 40px rgba(255, 240, 190, 0.15);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Đổi từ visible sang hidden để kiểm soát border radius */
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+    position: relative; /* Để close-btn position absolute hoạt động */
+}
+
+.card-image {
+    width: 100%;
+    max-height: 320px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center,
+                rgba(255,255,255,0.05), rgba(0,0,0,0.5));
+}
+
+.card-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-bottom: 1px solid rgba(255, 255, 200, 0.3);
+    border-radius: 12px 12px 0 0;
+    filter: brightness(1.05);
+}
+
+.card-content {
+    padding: 22px 28px 28px;
+    background: rgba(10,10,25,0.5);
+    border-top: 1px solid rgba(255,255,200,0.2);
+    flex-grow: 1;
+}
+
+.card-content h2 {
+    color: #ffe9a6;
+    text-shadow: 0 0 12px rgba(255, 215, 130, 0.8);
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #fffbea;
+    font-size: clamp(16px, 3.5vw, 20px);
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 2; /* Đảm bảo nút đóng nằm trên ảnh/content */
+}
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+/* ✨ Sao */
+.star {
+    position: absolute;
+    width: 1.5px;
+    height: 1.5px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 3px white;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* 🎶 Nút nhạc */
+#music-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+    font-size: 1rem;
+}
+#music-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Media Queries cho điện thoại */
+@media (max-width: 600px) {
+    .moon {
+        width: 50vw;
+        height: 50vw;
+    }
+    .hangnga {
+        width: 80vw;
+        max-width: 400px;
+    }
+    .decor.top-left, .decor.bottom-right {
+        width: 30vw;
+        max-width: 300px;
+    }
+    .lantern {
+        width: 10vw;
+        height: 13vw;
+        max-width: 60px;
+        max-height: 80px;
+    }
+    .hang img {
+        width: min(24vw, 128px);
+    }
+    #music-btn {
+        top: 5px;
+        right: 5px;
+        padding: 6px 10px;
+    }
+}
